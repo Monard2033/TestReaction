@@ -15,11 +15,11 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://test-reaction.monard.online/">
+    <meta property="og:url" content="https://devmonard.com/testreaction/">
     <meta property="og:title" content="Reaction Speed Test | Test Viteză de Reacție">
     <meta property="og:description" content="Măsurare ultra-precisă a latenței neuromusculare cu latență hardware 0. Testează-ți viteza de reacție și antrenează-ți reflexele cu precizie de milisecundă.">
-    <meta property="og:image" content="https://test-reaction.monard.online/og-image.jpg">
-    <meta property="og:image:secure_url" content="https://test-reaction.monard.online/og-image.jpg">
+    <meta property="og:image" content="https://devmonard.com/testreaction/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://devmonard.com/testreaction/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -27,10 +27,10 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://test-reaction.monard.online/">
+    <meta name="twitter:url" content="https://devmonard.com/testreaction/">
     <meta name="twitter:title" content="Reaction Speed Test | Test Viteză de Reacție">
     <meta name="twitter:description" content="Măsurare ultra-precisă a latenței neuromusculare cu latență hardware 0. Testează-ți viteza de reacție și antrenează-ți reflexele cu precizie de milisecundă.">
-    <meta name="twitter:image" content="https://test-reaction.monard.online/og-image.jpg">
+    <meta name="twitter:image" content="https://devmonard.com/testreaction/og-image.jpg">
     <meta name="twitter:image:alt" content="Reaction Speed Test Preview">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -361,7 +361,7 @@
             background-color: var(--precision-badge-color);
             border-radius: 50%;
             box-shadow: 0 0 8px var(--precision-badge-color);
-            animation: pulse 2s infinite;
+            animation: pulse 1.2s ease-in-out 2;
         }
 
         @keyframes pulse {
@@ -678,9 +678,9 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: background-color 0.08s ease, transform 0.06s ease, box-shadow 0.2s ease;
+            transition: transform 0.06s ease, box-shadow 0.2s ease;
             box-shadow: var(--arena-shadow);
-            will-change: background-color, transform;
+            will-change: transform;
             overflow: hidden;
             touch-action: none;
             color: #ffffff;
@@ -888,16 +888,14 @@
             border: 1px solid rgba(250, 204, 21, 0.8);
             color: #fef08a;
             box-shadow: 0 0 16px rgba(234, 179, 8, 0.45);
-            animation: puerman-best-pulse 1.8s ease-in-out infinite alternate;
+            animation: puerman-best-pulse 0.9s ease-in-out 4 alternate;
         }
 
         @keyframes puerman-best-pulse {
             0% {
-                box-shadow: 0 0 8px rgba(234, 179, 8, 0.35);
                 transform: scale(1);
             }
             100% {
-                box-shadow: 0 0 18px rgba(250, 204, 21, 0.75);
                 transform: scale(1.04);
             }
         }
