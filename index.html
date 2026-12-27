@@ -15,11 +15,11 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://devmonard.com/testreaction/">
+    <meta property="og:url" content="https://testreaction.devmonard.com/">
     <meta property="og:title" content="Reaction Speed Test | Test Viteză de Reacție">
     <meta property="og:description" content="Măsurare ultra-precisă a latenței neuromusculare cu latență hardware 0. Testează-ți viteza de reacție și antrenează-ți reflexele cu precizie de milisecundă.">
-    <meta property="og:image" content="https://devmonard.com/testreaction/og-image.jpg">
-    <meta property="og:image:secure_url" content="https://devmonard.com/testreaction/og-image.jpg">
+    <meta property="og:image" content="https://testreaction.devmonard.com/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://testreaction.devmonard.com/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -27,10 +27,10 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://devmonard.com/testreaction/">
+    <meta name="twitter:url" content="https://testreaction.devmonard.com/">
     <meta name="twitter:title" content="Reaction Speed Test | Test Viteză de Reacție">
     <meta name="twitter:description" content="Măsurare ultra-precisă a latenței neuromusculare cu latență hardware 0. Testează-ți viteza de reacție și antrenează-ți reflexele cu precizie de milisecundă.">
-    <meta name="twitter:image" content="https://devmonard.com/testreaction/og-image.jpg">
+    <meta name="twitter:image" content="https://testreaction.devmonard.com/og-image.jpg">
     <meta name="twitter:image:alt" content="Reaction Speed Test Preview">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -637,6 +637,10 @@
         .scoreboard-table td.highlight-best {
             color: var(--table-highlight-best);
             text-shadow: 0 0 10px var(--table-highlight-best-glow);
+        }
+
+        .scoreboard-table td.highlight-prev-best {
+            color: var(--table-highlight-best);
         }
 
         /* Density compacting classes */
@@ -2277,16 +2281,21 @@
         let dataHtml = `<td class="label-col">${t.colResult}</td>`;
 
         const minScore = scores.length > 0 ? Math.min(...scores) : null;
+        let runningMin = Infinity;
 
         for (let i = 1; i <= slotCount; i++) {
             headerHtml += `<th>${i}</th>`;
 
             if (i <= scores.length) {
-                const val = Math.round(scores[i - 1]);
-                const isBest = (scores[i - 1] === minScore);
+                const rawScore = scores[i - 1];
+                const val = Math.round(rawScore);
+                const isBest = (rawScore === minScore);
+                const isPastBest = !isBest && i > 1 && (rawScore < runningMin);
+                if (rawScore < runningMin) runningMin = rawScore;
                 const isLatest = (i === scores.length);
                 const classes = [];
                 if (isBest) classes.push('highlight-best');
+                else if (isPastBest) classes.push('highlight-prev-best');
                 if (isLatest) classes.push('active-cell');
                 dataHtml += `<td class="${classes.join(' ')}">${val}</td>`;
             } else if (i === scores.length + 1) {
